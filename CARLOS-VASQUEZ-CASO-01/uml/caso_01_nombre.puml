@@ -1,0 +1,47 @@
+@startuml
+
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+class Estudiante {
+  - _matricula: String
+  - _nombre: String
+  + matricula: String <<property>>
+  + nombre: String <<property>>
+}
+
+class Asignatura {
+  - _codigo: String
+  - _nombre: String
+  + codigo: String <<property>>
+  + nombre: String <<property>>
+}
+
+class Nota {
+  - _estudiante: Estudiante
+  - _asignatura: Asignatura
+  - _calificacion: Float
+  + estudiante: Estudiante <<property>>
+  + asignatura: Asignatura <<property>>
+  + calificacion: Float <<property>>
+}
+
+class RegistroNotas {
+  - _estudiantes: List
+  - _asignaturas: List
+  - _notas: List
+  + agregar_estudiante(matricula, nombre): void
+  + agregar_asignatura(codigo, nombre): void
+  + registrar_nota(matricula, codigo_asignatura, calificacion): void
+  + promedio_estudiante(matricula): Float
+}
+
+' Relaciones
+Nota "0..*" -- "1" Estudiante : pertenece a >
+Nota "0..*" -- "1" Asignatura : corresponde a >
+RegistroNotas o-- Estudiante : agrega >
+RegistroNotas o-- Asignatura : agrega >
+RegistroNotas o-- Nota : gestiona >
+
+@enduml
